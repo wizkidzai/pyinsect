@@ -16,32 +16,24 @@ window.PYINSECT_TREES.push({
     title: "Help me check my ash tree",
     text: "Not sure if your ash tree is sick? Answer two quick questions, and we'll help you check.",
   },
-  howToTell: "Ash trees have leaves made of 5 to 11 small leaflets on one stem. Branches grow in pairs, " +
-    "right across from each other. Older ash trees have bark with a diamond pattern.",
+  howToTell: "Ash trees have leaves made of 5 to 11 small leaflets on one stem. Leaves and branches grow " +
+    "in pairs, right across from each other. Oregon, green, white, and narrowleaf ash are all ash trees.",
   // Real photos, shown with howToTell. These are Oregon ash (Fraxinus latifolia) in Hillsboro, Oregon.
   // License CC BY 2.0: we must show the credit and license (photoCredit), and say we changed them
   // (we made them smaller). Keep the credit if you keep the photos.
   howToTellPhotos: [
     { src: "assets/trees/ash-leaves.jpg", label: "Ash leaf and tree",
       alt: "An ash leaf against the sky: 7 leaflets on one stem, in pairs with one at the tip, and a whole ash tree behind it" },
-    { src: "assets/trees/ash-bark.jpg", label: "Ash trunk and bark",
-      alt: "The trunk of a big Oregon ash tree with rough bark in crisscross ridges, next to a dirt path" },
   ],
   photoCredit: {
-    text: "Photos: born1945, Hillsboro, Oregon (made smaller)",
+    text: "Photo: born1945, Hillsboro, Oregon (made smaller)",
     links: [
       { text: "leaf photo", url: "https://commons.wikimedia.org/wiki/File:Oregon_Ash,_Oregon_03.jpg" },
-      { text: "trunk photo", url: "https://commons.wikimedia.org/wiki/File:Oregon_Ash,_Oregon_04.jpg" },
       { text: "CC BY 2.0", url: "https://creativecommons.org/licenses/by/2.0/" },
     ],
   },
-  // Shown with howToTell, under the photos. Three panels: a leaf, the branches, and the bark.
-  howToTellPicture: `<svg viewBox="0 0 480 190" role="img" aria-label="Drawings of how to spot an ash tree: a leaf made of 7 leaflets on one stem, branches growing in pairs across from each other, and bark with a diamond pattern">
-    <defs>
-      <pattern id="ashBarkDiamonds" width="24" height="40" patternUnits="userSpaceOnUse">
-        <path d="M0 0 L12 20 L0 40 M24 0 L12 20 L24 40" stroke="#5e4630" stroke-width="4" fill="none"/>
-      </pattern>
-    </defs>
+  // Shown with howToTell, under the photos. Two panels: a leaf and the branches.
+  howToTellPicture: `<svg viewBox="0 0 318 190" role="img" aria-label="Drawings of how to spot an ash tree: a leaf made of 7 leaflets on one stem, and branches growing in pairs across from each other">
     <g font-size="14" font-weight="600" text-anchor="middle">
       <rect x="4" y="4" width="148" height="182" rx="12" fill="#eef3e6"/>
       <line x1="78" y1="150" x2="78" y2="22" stroke="#4a6b3a" stroke-width="3" stroke-linecap="round"/>
@@ -60,11 +52,6 @@ window.PYINSECT_TREES.push({
       </g>
       <g fill="#6a9a52"><circle cx="198" cy="86" r="8"/><circle cx="282" cy="86" r="8"/><circle cx="206" cy="48" r="7"/><circle cx="274" cy="48" r="7"/><circle cx="240" cy="18" r="6"/></g>
       <text x="240" y="174" fill="#2d3b27">Branches in pairs</text>
-
-      <rect x="328" y="4" width="148" height="182" rx="12" fill="#8a6a4a"/>
-      <rect x="328" y="4" width="148" height="150" rx="12" fill="url(#ashBarkDiamonds)"/>
-      <rect x="328" y="154" width="148" height="32" rx="12" fill="#5e4630"/>
-      <text x="402" y="174" fill="#fff">Diamond bark</text>
     </g>
   </svg>`,
   // Asked in order. "Yes" to any question goes to the photo step. "No" goes to the next question,
@@ -146,24 +133,34 @@ window.PYINSECT_TREES.push({
   detect: {
     tree: {
       title: "Check your tree",
-      tip: "Is it an ash tree? Look for leaves made of 5 to 11 small leaflets, branches in pairs, and bark with a diamond pattern.",
+      tip: "Is it an ash tree? Look for leaves made of 5 to 11 small leaflets, and branches and leaves in pairs, right across from each other.",
       button: "Take a picture of the tree",
       photos: [
         { src: "assets/trees/ash-whole-tree.jpg", label: "A whole Oregon ash tree", alt: "A tall, leafy Oregon ash tree with bunches of pale seeds, against a blue sky",
           credit: "born1945, CC BY 2.0, made smaller", url: "https://commons.wikimedia.org/wiki/File:Oregon_Ash,_Oregon_01.jpg" },
         { src: "assets/trees/ash-leaves.jpg", label: "Leaves: 5 to 11 leaflets on one stem", alt: "An ash leaf against the sky: 7 leaflets on one stem",
           credit: "born1945, CC BY 2.0, made smaller", url: "https://commons.wikimedia.org/wiki/File:Oregon_Ash,_Oregon_03.jpg" },
-        { src: "assets/trees/ash-bark.jpg", label: "Bark with a diamond pattern", alt: "The trunk of a big Oregon ash tree with rough bark in crisscross ridges",
-          credit: "born1945, CC BY 2.0, made smaller", url: "https://commons.wikimedia.org/wiki/File:Oregon_Ash,_Oregon_04.jpg" },
+        { src: "assets/trees/ash-opposite.svg", label: "Drawing: branches grow in pairs",
+          alt: "Two drawings: on an ash tree, twigs grow in pairs right across from each other. On other trees, they can take turns in a zigzag" },
+        { src: "assets/trees/ash-twig-pairs.jpg", label: "Buds in pairs (green ash)", alt: "A green ash twig in winter with round brown buds sitting across from each other",
+          credit: "Dimitar Naydenov, CC BY-SA 3.0, cropped and made smaller", url: "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D0%BD%D1%81%D0%B8%D0%BB%D0%B2%D0%B0%D0%BD%D1%81%D0%BA%D0%B8_%D1%8F%D1%81%D0%B5%D0%BD_-_%D0%BA%D0%BB%D0%BE%D0%BD%D0%BA%D0%B0.jpg" },
+        { src: "assets/trees/ash-green-leaf.jpg", label: "Green ash leaves", alt: "A green ash leaf with pointed leaflets in pairs and one at the tip, held in a hand",
+          credit: "Keith Kanoti, Maine Forest Service, CC BY 3.0 US, made smaller", url: "https://commons.wikimedia.org/wiki/File:Fraxinus_pennsylvanica_leaf.jpg" },
+        { src: "assets/trees/ash-white-leaves.jpg", label: "White ash leaves", alt: "Branches of a white ash covered in leaves made of several wide leaflets",
+          credit: "Virens, CC BY 2.0, made smaller", url: "https://commons.wikimedia.org/wiki/File:Fraxinus_americana_-_White_Ash_leaves,_New_York_1.jpg" },
+        { src: "assets/trees/ash-narrowleaf-leaf.jpg", label: "Narrowleaf ash leaf", alt: "A narrowleaf ash leaf with slim leaflets in pairs, resting on an open hand",
+          credit: "Etrusko25, public domain, made smaller", url: "https://commons.wikimedia.org/wiki/File:Fraxinus.sp.rid_rid_1.jpg" },
       ],
     },
     damage: {
       title: "Check for signs of damage",
-      tip: "Look for small D-shaped holes in the bark (about 1/8 inch wide), and wavy tunnels called galleries where the bark is loose or peeled.",
+      tip: "Look for small D-shaped holes in the bark (about 1/8 inch wide), and wavy tunnels called galleries where the bark is split, loose, or peeled.",
       button: "Take a picture of the damage",
       photos: [
         { src: "assets/trees/ash-gallery-oregon.jpg", label: "A gallery (wavy tunnel) in Oregon", alt: "Bark peeled off an Oregon ash tree, showing one winding S-shaped tunnel",
           credit: "Tom Brumbelow, U.S. Fish and Wildlife Service, public domain", url: "https://commons.wikimedia.org/wiki/File:Emerald_ash_borer_path_(52485411368).jpg" },
+        { src: "assets/trees/ash-bark-split.svg", label: "Drawing: split bark with a gallery inside",
+          alt: "Drawing of a tree trunk where the bark has split open, showing a winding tunnel inside" },
         { src: "assets/trees/ash-exit-holes.jpg", label: "D-shaped holes", alt: "Gray ash bark with four small D-shaped holes next to a fingertip",
           credit: "Daniel Herms, The Ohio State University, Bugwood.org, CC BY 3.0, made smaller", url: "https://commons.wikimedia.org/wiki/File:Eabexithole.jpg" },
         { src: "assets/trees/ash-exit-hole-oregon.jpg", label: "A D-shaped hole in Oregon", alt: "Close-up of gray bark with one small hole, round on top and flat on the bottom",

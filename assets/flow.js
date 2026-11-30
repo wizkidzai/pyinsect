@@ -198,7 +198,7 @@ window.photoHandler = file => {
   if (current === "detect") renderStep();
 };
 
-// Swipeable photos with dots under them. photos = [{ src, alt, label, credit, url }]
+// Swipeable photos with dots under them. photos = [{ src, alt, label, credit, url }] (no credit = our own drawing)
 function carousel(slides) {
   const box = el("div", "carousel"), track = el("ul", "carousel-track"), dots = el("div", "carousel-dots");
   track.setAttribute("aria-label", "Example photos. Swipe to see more.");
@@ -206,7 +206,7 @@ function carousel(slides) {
     const li = el("li", "slide"), img = el("img"), cap = el("div", "slide-cap");
     img.src = p.src; img.alt = p.alt; img.loading = i ? "lazy" : "eager";
     const credit = el("a", "slide-credit", "Photo: " + p.credit); credit.href = p.url; credit.target = "_blank"; credit.rel = "noopener";
-    cap.append(el("strong", null, p.label), credit);
+    cap.append(el("strong", null, p.label), ...(p.credit ? [credit] : []));   // our own drawings need no credit
     li.append(img, cap);
     track.append(li);
     const dot = el("button", "dot-btn"); dot.type = "button"; dot.setAttribute("aria-label", `Photo ${i + 1}: ${p.label}`);
